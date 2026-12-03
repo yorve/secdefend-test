@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecDefend · Piloto de pruebas</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border-soft: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .cta:hover {
+      background: var(--primary-hover);
+    }
+
+    .cta:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">SecDefend · Piloto de pruebas</span>
+    <h1>Investiga tu primera alerta y llévate un miniinforme que puedas explicar</h1>
+    <p class="lead">
+      Un espacio práctico para aprender seguridad defensiva desde cero, en español y directo en el
+      navegador. Sin instalaciones, sin cuentas y sin experiencia previa.
+    </p>
+
+    <a class="cta" href="./caso-01-camila.html">Investigar el primer caso</a>
+
+    <section class="grid" aria-label="Resumen del ejercicio">
+      <article class="card">
+        <h2>Qué vas a hacer</h2>
+        <p>Revisar cinco registros de inicio de sesión, detectar qué importa y decidir si cerrar o investigar la alerta.</p>
+      </article>
+      <article class="card">
+        <h2>Cuánto toma</h2>
+        <p>Entre 10 y 15 minutos, con un micro-tutorial opcional de 1 minuto y pistas si te atascas.</p>
+      </article>
+      <article class="card">
+        <h2>Qué te llevas</h2>
+        <p>Un miniinforme breve armado con tus propias palabras y la solución explicada paso a paso.</p>
+      </article>
+    </section>
+
+    <p class="note">
+      Aviso educativo: todos los nombres, registros y orígenes de este piloto son 100 % ficticios.
+      Tus respuestas se procesan solo en tu navegador y no se envían a ningún servidor.
+    </p>
+  </main>
+</body>
+</html>

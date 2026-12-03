@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 01: ¿Fue realmente Camila? · SecDefend</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .meta-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0 0 0.85rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    details {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-top: 0.85rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style-position: outside;
+      margin-left: 1.1rem;
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    details[open] summary {
+      margin-bottom: 0.65rem;
+    }
+
+    .guide-list {
+      margin: 0.5rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .example-box {
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0.5rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status-fail {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .hints {
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .hints details {
+      margin-top: 0;
+    }
+
+    fieldset {
+      border: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+    }
+
+    legend {
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      font-size: 1rem;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-card:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-card input[type="radio"] {
+      margin-top: 0.28rem;
+      accent-color: var(--primary);
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.96rem;
+    }
+
+    .field label span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.7rem 0.85rem;
+      font: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .form-error {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      font-size: 0.93rem;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .result-section {
+      display: none;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .feedback-banner {
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      margin-bottom: 1.1rem;
+      font-size: 0.97rem;
+    }
+
+    .feedback-banner.is-correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .feedback-banner.is-review {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .solution-list {
+      margin: 0.5rem 0 1.25rem;
+      padding-left: 1.25rem;
+    }
+
+    .solution-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .report-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      margin: 0.75rem 0 1rem;
+      color: var(--text);
+    }
+
+    .copy-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--success-text);
+    }
+
+    .closing-note {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .noscript-note {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 1.25rem 0.9rem 3rem;
+      }
+
+      .card {
+        padding: 1.1rem 1rem;
+      }
+
+      th, td {
+        padding: 0.6rem 0.65rem;
+        font-size: 0.9rem;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">SecDefend · Caso 01</span>
+      <h1>¿Fue realmente Camila?</h1>
+      <p class="lead">
+        Tu misión: revisa una alerta, decide cómo clasificarla y explica qué harías después.
+        No necesitas experiencia previa ni instalar nada. Tiempo orientativo: 10–15 minutos.
+      </p>
+      <div class="meta-note">
+        Todos los nombres, registros y orígenes de este ejercicio son ficticios y tienen fines
+        exclusivamente educativos. Tus respuestas se quedan solo en tu navegador.
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="titulo-alerta">
+      <h2 id="titulo-alerta">1. La alerta</h2>
+      <p>
+        A las <strong>09:17</strong>, el servicio de correo marcó un inicio de sesión en la cuenta de
+        <strong>Camila</strong>. Ella dice que no reconoce ese acceso. Tu tarea es evaluar la
+        evidencia, clasificar la alerta y explicar qué harías después.
+      </p>
+
+      <details>
+        <summary>¿Nunca has leído un registro? Léelo en 1 minuto</summary>
+        <p>Un registro anota un evento ocurrido en un sistema:</p>
+        <ul class="guide-list">
+          <li><strong>Hora:</strong> cuándo ocurrió el intento.</li>
+          <li><strong>Cuenta:</strong> sobre qué cuenta se hizo.</li>
+          <li><strong>Origen:</strong> una etiqueta del lugar o conexión desde donde llegó el intento (no identifica a la persona frente a la pantalla).</li>
+          <li><strong>Resultado:</strong> si el servicio aceptó (<em>Exitoso</em>) o rechazó (<em>Fallido</em>) el intento.</li>
+        </ul>
+        <div class="example-box">
+          <strong>Ejemplo aparte:</strong> «08:30 · Leo · Origen C · Fallido» indica que el servicio
+          rechazó un intento para la cuenta de Leo. No dice quién lo hizo ni por qué falló.
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-evidencia">
+      <h2 id="titulo-evidencia">2. La evidencia</h2>
+      <p>Revisa con calma los cinco registros del servicio de correo:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Cuenta</th>
+              <th scope="col">Origen</th>
+              <th scope="col">Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:17</td>
+              <td>Camila</td>
+              <td>Origen A</td>
+              <td><span class="status status-ok">Exitoso</span></td>
+            </tr>
+            <tr>
+              <td>09:15</td>
+              <td>Bruno</td>
+              <td>Origen B</td>
+              <td><span class="status status-ok">Exitoso</span></td>
+            </tr>
+            <tr>
+              <td>09:13</td>
+              <td>Camila</td>
+              <td>Origen A</td>
+              <td><span class="status status-fail">Fallido</span></td>
+            </tr>
+            <tr>
+              <td>09:16</td>
+              <td>Camila</td>
+              <td>Origen A</td>
+              <td><span class="status status-fail">Fallido</span></td>
+            </tr>
+            <tr>
+              <td>09:14</td>
+              <td>Camila</td>
+              <td>Origen A</td>
+              <td><span class="status status-fail">Fallido</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hints">
+        <details>
+          <summary>Pista 1 (si te atascas)</summary>
+          <p>Separa los registros por cuenta y ordena los que importan de más antiguo a más reciente.</p>
+        </details>
+        <details>
+          <summary>Pista 2 (si todavía dudas)</summary>
+          <p>Distingue lo que la tabla registra de lo que tendrías que comprobar por otra vía.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="seccion-formulario" aria-labelledby="titulo-decision">
+      <h2 id="titulo-decision">3. Tu decisión y miniinforme</h2>
+      <p>Responde con una frase por campo usando tus propias palabras antes de ver la solución.</p>
+
+      <form id="case-form" novalidate>
+        <fieldset>
+          <legend>Elige una opción:</legend>
+          <div class="option-list">
+            <label class="option-card">
+              <input type="radio" name="decision" value="A">
+              <span><strong>A. Actividad normal.</strong> Cerraría la alerta.</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="decision" value="B">
+              <span><strong>B. Compromiso confirmado.</strong> Ya hay pruebas suficientes para afirmarlo.</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="decision" value="C">
+              <span><strong>C. Actividad sospechosa.</strong> Seguiría investigando antes de darla por confirmada.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="campo-observe">
+            Qué observé <span>(hechos de la tabla)</span>
+          </label>
+          <textarea
+            id="campo-observe"
+            name="observe"
+            placeholder="Ej.: Separé los registros de Camila y vi..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="campo-concluyo">
+            Qué concluyo <span>(por qué elegí A, B o C)</span>
+          </label>
+          <textarea
+            id="campo-concluyo"
+            name="concluyo"
+            placeholder="Ej.: Con esta tabla puedo decir que..., pero todavía no sé..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="campo-verificar">
+            Qué verificaría después <span>(un siguiente paso concreto)</span>
+          </label>
+          <textarea
+            id="campo-verificar"
+            name="verificar"
+            placeholder="Ej.: Para confirmar qué pasó, revisaría o preguntaría..."
+            required
+          ></textarea>
+        </div>
+
+        <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Ver solución y armar miniinforme</button>
+        </div>
+      </form>
+
+      <noscript>
+        <div class="noscript-note">
+          Tu navegador tiene JavaScript desactivado. Puedes leer la evidencia igualmente, anotar tus
+          respuestas en papel o en notas y comentarlas con la persona que te está guiando.
+        </div>
+      </noscript>
+    </section>
+
+    <section class="card result-section" id="seccion-resultado" aria-labelledby="titulo-resultado" tabindex="-1">
+      <h2 id="titulo-resultado">4. Solución explicada y tu miniinforme</h2>
+
+      <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+
+      <h3>Qué nos dice realmente la evidencia</h3>
+      <ul class="solution-list">
+        <li>
+          <strong>Secuencia relevante:</strong> al ordenar los registros de Camila desde el mismo
+          <code>Origen A</code>, aparecen tres intentos fallidos seguidos (<code>09:13</code>,
+          <code>09:14</code> y <code>09:16</code>) y un acceso exitoso (<code>09:17</code>).
+        </li>
+        <li>
+          <strong>El distractor:</strong> el registro de las <code>09:15</code> pertenece a otra
+          cuenta (<code>Bruno</code>) y a otro origen (<code>Origen B</code>). En registros reales es
+          normal que se mezclen eventos de varias personas y hay que filtrarlos antes de concluir.
+        </li>
+        <li>
+          <strong>Por qué es C (y no A ni B):</strong> no conviene cerrarla como normal (A) porque
+          Camila no reconoce el acceso y hubo tres fallos previos. Tampoco es un compromiso confirmado
+          (B), ya que la tabla solo muestra eventos técnicos y no prueba quién estaba detrás (podría
+          ser otra persona, pero también un dispositivo o aplicación de Camila intentando sincronizar).
+        </li>
+        <li>
+          <strong>Siguientes pasos válidos:</strong> confirmar directamente con Camila por un canal
+          confiable y revisar datos adicionales del acceso (dispositivo usado, sesiones activas,
+          detalles del <code>Origen A</code> o eventos de verificación en dos pasos).
+        </li>
+      </ul>
+
+      <h3>Tu miniinforme</h3>
+      <div id="report-output" class="report-box"></div>
+
+      <div class="actions">
+        <button type="button" id="btn-copy" class="btn-primary">Copiar miniinforme</button>
+        <button type="button" id="btn-edit" class="btn-secondary">Editar mis respuestas</button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <p class="closing-note">
+        Tu informe se generó localmente en tu navegador y no se envió a ningún servidor. Si estás
+        participando en una prueba guiada, puedes copiarlo o leerlo a la persona que te acompaña.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("case-form");
+      const errorBox = document.getElementById("form-error");
+      const resultSection = document.getElementById("seccion-resultado");
+      const feedbackBanner = document.getElementById("feedback-banner");
+      const reportOutput = document.getElementById("report-output");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnEdit = document.getElementById("btn-edit");
+      const copyStatus = document.getElementById("copy-status");
+      const formSection = document.getElementById("seccion-formulario");
+
+      const labels = {
+        A: "A. Actividad normal (cerrar la alerta)",
+        B: "B. Compromiso confirmado",
+        C: "C. Actividad sospechosa (seguir investigando)"
+      };
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        copyStatus.textContent = "";
+
+        const selected = form.querySelector('input[name="decision"]:checked');
+        const observe = document.getElementById("campo-observe").value.trim();
+        const concluyo = document.getElementById("campo-concluyo").value.trim();
+        const verificar = document.getElementById("campo-verificar").value.trim();
+
+        const missing = [];
+        if (!selected) missing.push("elegir una opción (A, B o C)");
+        if (!observe) missing.push("completar «Qué observé»");
+        if (!concluyo) missing.push("completar «Qué concluyo»");
+        if (!verificar) missing.push("completar «Qué verificaría después»");
+
+        if (missing.length > 0) {
+          errorBox.textContent = "Antes de ver la solución, falta: " + missing.join(", ") + ".";
+          errorBox.classList.add("visible");
+          return;
+        }
+
+        errorBox.textContent = "";
+        errorBox.classList.remove("visible");
+
+        const choice = selected.value;
+        if (choice === "C") {
+          feedbackBanner.className = "feedback-banner is-correct";
+          feedbackBanner.innerHTML =
+            "<strong>Buen criterio: elegiste C (Actividad sospechosa).</strong> " +
+            "La evidencia alcanza para investigar, pero no para confirmar un compromiso por sí sola. " +
+            "Compara tu explicación con los puntos clave de abajo.";
+        } else {
+          feedbackBanner.className = "feedback-banner is-review";
+          feedbackBanner.innerHTML =
+            "<strong>Elegiste " + choice + ". La clasificación esperada es C (Actividad sospechosa).</strong> " +
+            "Es una confusión muy común al empezar: revisa abajo por qué la tabla justifica investigar, " +
+            "pero aún no cierra el caso ni confirma un compromiso.";
+        }
+
+        const reportText = [
+          "Caso 01 · ¿Fue realmente Camila?",
+          "Decisión: " + labels[choice],
+          "Qué observé: " + observe,
+          "Qué concluyo: " + concluyo,
+          "Qué verificaría después: " + verificar
+        ].join("\n");
+
+        reportOutput.textContent = reportText;
+        resultSection.classList.add("visible");
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        resultSection.focus({ preventScroll: true });
+      });
+
+      btnCopy.addEventListener("click", function () {
+        const text = reportOutput.textContent;
+        if (!text) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              copyStatus.textContent = "¡Copiado al portapapeles!";
+            },
+            function () {
+              fallbackCopy(text);
+            }
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.left = "-9999px";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand("copy");
+          copyStatus.textContent = "¡Copiado al portapapeles!";
+        } catch (err) {
+          copyStatus.textContent = "Selecciona y copia el texto del recuadro manualmente.";
+        }
+        document.body.removeChild(helper);
+      }
+
+      btnEdit.addEventListener("click", function () {
+        copyStatus.textContent = "";
+        formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    })();
+  </script>
+</body>
+</html>
